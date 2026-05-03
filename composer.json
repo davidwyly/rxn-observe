@@ -1,0 +1,44 @@
+{
+  "name": "davidwyly/rxn-observe",
+  "description": "OpenTelemetry + structured-logging listeners for the Rxn framework's PSR-14 observability event surface. Drop the listener in, get span trees out — no per-component wiring.",
+  "license": "MIT",
+  "keywords": ["observability", "opentelemetry", "tracing", "psr-14", "rxn"],
+  "authors": [
+    { "name": "David Wyly", "email": "david.wyly@gmail.com" }
+  ],
+  "require": {
+    "php": "^8.2",
+    "psr/event-dispatcher": "^1.0",
+    "psr/http-message": "^1.1 || ^2.0",
+    "open-telemetry/api": "^1.0"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^10.5",
+    "open-telemetry/sdk": "^1.0",
+    "davidwyly/rxn": "dev-master"
+  },
+  "repositories": [
+    {
+      "type": "vcs",
+      "url": "https://github.com/davidwyly/rxn"
+    }
+  ],
+  "autoload": {
+    "psr-4": {
+      "Rxn\\Observe\\": "src/Rxn/Observe/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Rxn\\Observe\\Tests\\": "tests/"
+    }
+  },
+  "suggest": {
+    "open-telemetry/sdk": "^1.0 — bring an OTel SDK for actual span emission (otherwise the listener no-ops). Apps pick their own exporter (OTLP, Jaeger, Zipkin, in-memory) on top.",
+    "open-telemetry/exporter-otlp": "^1.0 — wire spans to any OTel collector via the OTLP protocol."
+  },
+  "scripts": {
+    "test": "phpunit"
+  },
+  "minimum-stability": "stable"
+}
